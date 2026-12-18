@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:18790 ws://127.0.0.1:*; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>메모뮤즈 HUD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top-header">
+      <div>
+        <h1>메모뮤즈 HUD</h1>
+        <p class="sub">Muse AI ↔ MemoMind One</p>
+      </div>
+      <div class="status-pill" id="museStatusPill">
+        <span class="dot" id="museDot"></span>
+        <span id="museStatus">연결 대기</span>
+      </div>
+    </header>
+
+    <!-- Card 1: Borderless Circular Avatar + Speech Bubble -->
+    <section class="card hero-card">
+      <div class="avatar-col">
+        <div class="avatar-circle">
+          <img id="museAvatar" src="assets/off.webp" alt="Muse Avatar">
+        </div>
+        <span class="avatar-label" id="avatarLabel">대기</span>
+      </div>
+
+      <div class="bubble-wrap">
+        <div class="bubble">
+          <div class="bubble-top">
+            <span class="bubble-sender">Muse AI</span>
+            <span class="bubble-page" id="bubblePage">1/1</span>
+          </div>
+          <div class="bubble-text" id="bubbleText">메모뮤즈 커넥트가 연결되면 Muse 답변이 여기에 표시됩니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-line User Query -->
+    <div class="query-bar">
+      <span id="userQueryLine">주인님: (아직 질문 없음)</span>
+    </div>
+
+    <!-- Card 2: Text Input & Voice / Live / Page Controls -->
+    <section class="card control-card">
+      <div class="input-row">
+        <input type="text" id="askInput" placeholder="Muse에게 보낼 질문/명령 입력...">
+        <button type="button" class="btn-primary" id="btnAsk">전송</button>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="btnVoice">음성 질문</button>
+        <button type="button" class="btn-secondary" id="btnLive">라이브 OFF</button>
+        <button type="button" class="btn-secondary" id="btnTts">음성 안내 ON</button>
+        <button type="button" class="btn-secondary" id="btnPrevPage">이전</button>
+        <button type="button" class="btn-secondary" id="btnNextPage">다음</button>
+      </div>
+
+      <div class="brightness-row">
+        <span class="brightness-label">안경 화면 밝기</span>
+        <input type="range" id="brightnessSlider" min="20" max="100" step="5" value="50">
+        <span class="brightness-val" id="brightnessVal">50%</span>
+      </div>
+
+      <p class="hint-text" id="bridgeStatus">호스트 브리지 연결 대기 중...</p>
+    </section>
+
+    <!-- Card 3: 560x320 Glasses Optical HUD Preview -->
+    <section class="card preview-card">
+      <div class="preview-header">
+        <h2>안경 디스플레이 미리보기 (560 × 320)</h2>
+      </div>
+      <div class="viewport-box">
+        <canvas id="preview" width="560" height="320"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="plugin.js"></script>
+</body>
+</html>

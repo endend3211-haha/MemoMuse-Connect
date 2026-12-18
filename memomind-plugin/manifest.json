@@ -1,0 +1,50 @@
+{
+  "id": "com.mcnext.muse.memomind",
+  "name": "메모뮤즈 HUD",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "schemaVersion": 2,
+  "permissionPolicyVersion": 1,
+  "bridgeVersion": "2.0",
+  "permissions": [
+    {
+      "name": "network",
+      "required": true
+    },
+    {
+      "name": "storage",
+      "required": true
+    },
+    {
+      "name": "display",
+      "required": true
+    },
+    {
+      "name": "device.events",
+      "required": true,
+      "scope": {
+        "types": [
+          "button",
+          "connection"
+        ]
+      }
+    }
+  ],
+  "deviceRequirements": {
+    "preferredPluginId": "com.mcnex.memomind.hud",
+    "protocols": [
+      {
+        "id": "gm.scene-lz4",
+        "minVersion": "1.0"
+      },
+      {
+        "id": "gm.scene-atomic-frame",
+        "minVersion": "1.0"
+      },
+      {
+        "id": "gm.device-events",
+        "minVersion": "1.0"
+      }
+    ]
+  }
+}
